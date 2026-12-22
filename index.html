@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoSinfonía — Carlos Benavente</title>
+<meta name="description" content="EcoSinfonía: instalación sonora interactiva que mide la respuesta eléctrica de una planta viva y la convierte en sonido. Interactive sound installation.">
+<meta property="og:title" content="EcoSinfonía">
+<meta property="og:description" content="Una planta viva en un circuito eléctrico, y lo que suena cuando se mide.">
+<meta name="theme-color" content="#2F5D46">
+<style>
+  :root {
+    --bg: #F6F5F0; --ink: #1A1E1B; --muted: #4A524C; --line: #C9CEC9;
+    --accent: #2F5D46; --accent-soft: #E3EAE4; --card: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141815; --ink: #E9ECE8; --muted: #A9B2AB; --line: #343B36;
+            --accent: #8CC5A5; --accent-soft: #1F2A23; --card: #1B201C; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 20px 48px; }
+  header.top {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .langs { display: flex; gap: 6px; }
+  .langs button {
+    min-width: 48px; min-height: 44px; padding: 0 12px; border-radius: 22px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  h1 { font-size: 44px; line-height: 1.05; letter-spacing: -.02em; margin: 28px 0 8px; }
+  .lede { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 6px; }
+  .byline { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 36px 0 10px; }
+  p { margin: 0 0 14px; }
+  ol, ul { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 8px; }
+  .claim {
+    background: var(--accent-soft); border-radius: 14px; padding: 18px 20px; margin: 24px 0;
+  }
+  .claim p:last-child { margin-bottom: 0; }
+  .claim strong { color: var(--accent); }
+  dl.sheet { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 15px; }
+  dl.sheet dt { font-weight: 600; }
+  dl.sheet dd { margin: 0; color: var(--muted); }
+  .articles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .articles a, .articles .soon {
+    display: block; padding: 14px 16px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  }
+  .articles a:hover, .articles a:focus-visible { border-color: var(--accent); }
+  .articles .n { display: block; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .articles .soon { color: var(--muted); }
+  a { color: var(--accent); }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .tagline { font-weight: 600; color: var(--ink); }
+  [hidden] { display: none !important; }
+  @media (max-width: 420px) { h1 { font-size: 38px; } dl.sheet { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.sheet dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="kicker" data-es="Instalación sonora" data-en="Sound installation">Instalación sonora</span>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-es" aria-pressed="true" lang="es">ES</button>
+      <button type="button" id="btn-en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </header>
+
+  <!-- ============ ESPAÑOL ============ -->
+  <main id="es" lang="es">
+    <h1>EcoSinfonía</h1>
+    <p class="lede">Una planta viva en un circuito eléctrico, y lo que suena cuando se mide.</p>
+    <p class="byline">Carlos Benavente · Villa Alemana, Chile · 2026</p>
+
+    <p>EcoSinfonía mide la respuesta eléctrica de una planta viva y de su entorno, y la convierte en sonido en tiempo real. Lo que escuchas en la sala no lo produce la planta: es una regla que diseñamos, aplicada a lo que medimos.</p>
+
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li>Dos electrodos de gel van pegados sobre una hoja, separados unos 5 cm.</li>
+      <li>Un circuito aplica a la hoja una señal muy pequeña (±100 mV), primero en un sentido y luego en el otro, y mide cuánto se opone la hoja a su paso: su <strong>impedancia</strong>.</li>
+      <li>Otros sensores miden la luz, la temperatura, la humedad y a qué distancia estás.</li>
+      <li>Un microcontrolador a batería guarda los datos y los envía por Wi-Fi a un computador.</li>
+      <li>Un programa propio convierte los datos en sonido con un sintetizador.</li>
+    </ol>
+
+    <h2>Qué escuchas</h2>
+    <ul>
+      <li><strong>La armonía de fondo</strong> la mueve la planta. El acorde cambia solo cuando la medición de la hoja varía más que el ruido del instrumento, así que cambia lento: la hoja cambia en horas.</li>
+      <li><strong>La luz y tu sombra</strong> cambian el timbre: si tapas la luz sobre la hoja, el sonido se oscurece.</li>
+      <li><strong>Tu cercanía</strong> cambia el espacio del sonido. Si te quedas cerca, aparece una secuencia rápida.</li>
+    </ul>
+
+    <div class="claim">
+      <p><strong>Lo que podemos afirmar y lo que no.</strong> Antes de confiar en la planta, probamos el sistema con resistencias en su lugar. Una versión anterior sonaba igual de variada con una resistencia que con la planta: era ruido, no planta. Lo rediseñamos, y hoy con una resistencia la armonía no cambia.</p>
+      <p>La obra no afirma que la planta componga, decida ni sienta. Suena lo que se mide.</p>
+    </div>
+
+    <h2>Lee la serie</h2>
+    <p>Cómo se construyó EcoSinfonía, paso a paso, en Medium:</p>
+    <ul class="articles">
+      <!-- REEMPLAZA: título y enlace del artículo 1 -->
+      <li><a href="https://medium.com/@eloidopensante/ecosinfonia-cuando-la-naturaleza-se-transforma-en-sonido-7f5eaa87c0e4?sharedUserId=eloidopensante"><span class="n">Artículo 1</span>EcoSinfonía: cuando la naturaleza se transforma en sonido</a></li>
+      <!-- REEMPLAZA: enlace del artículo 2 -->
+      <li><a href="https://medium.com/@eloidopensante/qu%C3%A9-ocurre-el%C3%A9ctricamente-dentro-de-una-planta-cbea4358cc70?sharedUserId=eloidopensante"><span class="n">Artículo 2</span>¿Qué ocurre eléctricamente dentro de una planta?</a></li>
+      <li><span class="soon"><span class="n">Artículo 3</span>¿Podemos escuchar la actividad eléctrica de una planta? · Próximamente</span></li>
+    </ul>
+
+    <h2>Ficha técnica</h2>
+    <dl class="sheet">
+      <dt>Obra</dt><dd>EcoSinfonía, instalación sonora interactiva</dd>
+      <dt>Autor</dt><dd>Carlos Benavente</dd>
+      <dt>Lugar y año</dt><dd>Villa Alemana, Chile, 2026</dd>
+      <dt>Planta</dt><dd>Filodendro (<i>Philodendron</i>)</dd>
+      <dt>Medición</dt><dd>Electrodos de gel, ADS1115, MCP4725, LM358, MCP6002</dd>
+      <dt>Sensores</dt><dd>BH1750 (luz), AHT10 (temperatura y humedad), VL53L0X (distancia)</dd>
+      <dt>Control</dt><dd>ESP32, reloj DS3231, microSD, batería 18650</dd>
+      <dt>Software</dt><dd>Firmware propio (Arduino), motor de sonificación en Python, REAPER, Surge XT</dd>
+    </dl>
+  </main>
+
+  <!-- ============ ENGLISH ============ -->
+  <main id="en" lang="en" hidden>
+    <h1>EcoSinfonía</h1>
+    <p class="lede">A living plant in an electrical circuit, and what it sounds like when it is measured.</p>
+    <p class="byline">Carlos Benavente · Villa Alemana, Chile · 2026</p>
+
+    <p>EcoSinfonía measures the electrical response of a living plant and its surroundings and turns it into sound in real time. What you hear in the room is not made by the plant: it is a rule we designed, applied to what we measure.</p>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>Two gel electrodes sit on one leaf, about 5 cm apart.</li>
+      <li>A circuit applies a very small signal (±100 mV) to the leaf, first one way and then the other, and measures how much the leaf opposes it: its <strong>impedance</strong>.</li>
+      <li>Other sensors measure light, temperature, humidity and how close you are.</li>
+      <li>A battery-powered microcontroller stores the data and sends it over Wi-Fi to a computer.</li>
+      <li>Custom software turns the data into sound through a synthesizer.</li>
+    </ol>
+
+    <h2>What you hear</h2>
+    <ul>
+      <li><strong>The background harmony</strong> is moved by the plant. The chord changes only when the leaf measurement varies more than the instrument's noise, so it changes slowly: the leaf changes over hours.</li>
+      <li><strong>Light and your shadow</strong> shape the timbre: block the light over the leaf and the sound darkens.</li>
+      <li><strong>Your proximity</strong> changes the space of the sound. Stay close and a fast sequence appears.</li>
+    </ul>
+
+    <div class="claim">
+      <p><strong>What can and cannot be claimed.</strong> Before trusting the plant, we tested the system with resistors in its place. An earlier version sounded just as varied with a resistor as with the plant: it was noise, not plant. We redesigned it, and today the harmony does not change with a resistor.</p>
+      <p>The work does not claim the plant composes, decides or feels. What you hear is what is measured.</p>
+    </div>
+
+    <h2>Read the series</h2>
+    <p>How EcoSinfonía was built, step by step, on Medium (in Spanish):</p>
+    <ul class="articles">
+      <!-- REPLACE: article 1 title and link -->
+      <li><a href="https://medium.com/@eloidopensante/ecosinfonia-cuando-la-naturaleza-se-transforma-en-sonido-7f5eaa87c0e4?sharedUserId=eloidopensante"><span class="n">Article 1</span>EcoSymphony: when nature transforms into sound</a></li>
+      <!-- REPLACE: article 2 link -->
+      <li><a href="https://medium.com/@eloidopensante/qu%C3%A9-ocurre-el%C3%A9ctricamente-dentro-de-una-planta-cbea4358cc70?sharedUserId=eloidopensante"><span class="n">Article 2</span>What happens electrically inside a plant?</a></li>
+      <li><span class="soon"><span class="n">Article 3</span>Can we hear a plant's electrical activity? · Coming soon</span></li>
+    </ul>
+
+    <h2>Technical sheet</h2>
+    <dl class="sheet">
+      <dt>Work</dt><dd>EcoSinfonía, interactive sound installation</dd>
+      <dt>Artist</dt><dd>Carlos Benavente</dd>
+      <dt>Place and year</dt><dd>Villa Alemana, Chile, 2026</dd>
+      <dt>Plant</dt><dd>Philodendron (<i>Philodendron</i>)</dd>
+      <dt>Measurement</dt><dd>Gel electrodes, ADS1115, MCP4725, LM358, MCP6002</dd>
+      <dt>Sensors</dt><dd>BH1750 (light), AHT10 (temperature and humidity), VL53L0X (distance)</dd>
+      <dt>Control</dt><dd>ESP32, DS3231 clock, microSD, 18650 battery</dd>
+      <dt>Software</dt><dd>Custom firmware (Arduino), Python sonification engine, REAPER, Surge XT</dd>
+    </dl>
+  </main>
+
+  <footer>
+    <p class="tagline" data-es="De la duda a la comprensión. De los datos al sonido." data-en="From doubt to understanding. From data to sound.">De la duda a la comprensión. De los datos al sonido.</p>
+    <p><a href="https://cbenaventte.github.io/portfolio-datos/" data-es="Más proyectos de Carlos Benavente" data-en="More projects by Carlos Benavente">Más proyectos de Carlos Benavente</a></p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var es = document.getElementById('es'), en = document.getElementById('en');
+    var bEs = document.getElementById('btn-es'), bEn = document.getElementById('btn-en');
+    function setLang(l) {
+      var isEn = l === 'en';
+      es.hidden = isEn; en.hidden = !isEn;
+      bEs.setAttribute('aria-pressed', String(!isEn));
+      bEn.setAttribute('aria-pressed', String(isEn));
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-es]').forEach(function (n) { n.textContent = n.getAttribute('data-' + l); });
+    }
+    bEs.addEventListener('click', function () { setLang('es'); });
+    bEn.addEventListener('click', function () { setLang('en'); });
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = (navigator.language || 'es').toLowerCase();
+    setLang(q === 'en' || q === 'es' ? q : (nav.indexOf('es') === 0 ? 'es' : 'en'));
+  })();
+</script>
+</body>
+</html>
